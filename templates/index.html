@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RNA-seq Group Comparison</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>RNA-seq Group Comparison</h1>
+        <p>Upload a counts CSV, assign samples to Group A/B, and export log2FC + adjusted p-values.</p>
+      </header>
+
+      <section class="card">
+        <div class="field">
+          <label for="file">Counts CSV (genes in first column)</label>
+          <input id="file" type="file" accept=".csv" />
+        </div>
+        <div class="field">
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="edger">edgeR</option>
+            <option value="deseq2">DESeq2</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="load-btn" class="primary">Load samples</button>
+        </div>
+        <p id="status" class="status"></p>
+        <p class="hint">
+          R packages required on the server: jsonlite, edgeR, DESeq2 (install with BiocManager).
+        </p>
+      </section>
+
+      <section id="samples-card" class="card hidden">
+        <div class="samples-header">
+          <h2>Assign groups</h2>
+          <div class="legend">
+            <span>Group A = reference</span>
+            <span>Group B = comparison</span>
+          </div>
+        </div>
+        <div id="samples-list" class="samples-list"></div>
+        <div class="actions">
+          <button id="export-btn" class="primary">Run comparison + export CSV</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
